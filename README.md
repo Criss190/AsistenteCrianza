@@ -1,4 +1,22 @@
-# CrianzApp — Crianza con calma
+# AsistenteCrianza — Responsible Parenting AI Research Prototype
+
+An academic software engineering project exploring retrieval-augmented generation (RAG), evidence-grounded responses and the responsible integration of language models in a sensitive domain.
+
+## Technical overview
+
+- **Retrieval:** local document ingestion, persistent ChromaDB index, hybrid BM25 and vector retrieval, explicit source citations and abstention when evidence is insufficient.
+- **Agent architecture:** controlled tool calling for local retrieval, bibliographic references and restricted public web search; the earlier fixed RAG pipeline remains available for comparison.
+- **Evaluation:** documented experiments using Ragas, comparing retrieval configurations and explicitly reporting limitations.
+- **Engineering:** Python, Flask, Docker, environment-based configuration, API health checks and source-level logging of tool use.
+- **Scope:** academic prototype, not a clinical tool or a substitute for professional guidance. No production security or clinical effectiveness claim is made.
+
+The independent [CrianzApp collaborative project](https://github.com/Marianagmn/CrianzApp) is another part of my academic research and software engineering work.
+
+**Technical documentation (Spanish)** · [RAG pipeline](docs/flujo_completo_rag.md) · [Agent architecture](docs/agente_avance3.md) · [Architecture and audit](docs/architecture/01-auditoria.md)
+
+---
+
+## Documentación técnica — Crianza con calma
 
 Asistente web de orientación general sobre crianza positiva. La interfaz
 desplegada usa un **agente con tool calling** (Avance 3,
@@ -9,7 +27,7 @@ citando la fuente. El pipeline fijo original (Avance 2,
 [docs/flujo_completo_rag.md](docs/flujo_completo_rag.md)) se conserva en
 `src/rag_chat.py` para comparación en la evaluación Ragas.
 
-## Agente con tool calling (Avance 3)
+### Agente con tool calling (Avance 3)
 
 `src/agent.py` (`AgenteCrianza`) reemplaza la recuperación automática del
 Avance 2 por un loop de hasta 4 idas y vueltas con Groq (SDK nativo,
@@ -58,7 +76,7 @@ cuántas llamadas al LLM hizo, en `scripts_ragas/results/agent_log.jsonl` y
 en la propia respuesta de la API (`tool_calls`, `llm_calls`) — la interfaz
 los muestra en una sección desplegable.
 
-## Pipeline fijo (Avance 2) — flujo RAG de referencia
+### Pipeline fijo (Avance 2) — flujo RAG de referencia
 
 ```mermaid
 flowchart LR
@@ -129,7 +147,7 @@ referencias ("eso", "el segundo") — nunca como fuente de hechos citables. El
 historial se trunca a los últimos turnos y nunca influye en la clasificación de
 riesgo, que siempre evalúa solo el mensaje actual.
 
-## Instalación y ejecución
+### Instalación y ejecución
 
 Requiere Python 3.12.8, fijado en `.python-version`.
 
@@ -160,7 +178,7 @@ extractivo. Abre `http://localhost:5000`.
   "base"|"web"`), `mode`, `notice`, `tool_calls` (qué tool llamó y con qué
   argumentos) y `llm_calls`, además de alias en inglés.
 
-## Evaluación Ragas
+### Evaluación Ragas
 
 `scripts_ragas/questions/eval_dataset.json` contiene 15 preguntas: 12 en dominio y 3 fuera de dominio,
 con `ground_truth`. Las cuatro métricas Ragas se calculan solo para las
@@ -200,7 +218,7 @@ mejoró ambas métricas de recuperación a costa de una pequeña baja en
 no relacionado con la pregunta puntual). El índice se reconstruye solo al
 detectar cambios en el corpus o en estos parámetros.
 
-## Despliegue
+### Despliegue
 
 La configuración recomendada es Railway (Flask + Gunicorn); `railway.json`
 selecciona el `Dockerfile` para construir con Python 3.12, sin depender de
@@ -235,7 +253,7 @@ el índice se reconstruye en cada despliegue.
 - URL pública: se genera al crear el dominio en el proveedor; aún no está
   configurada ni verificada.
 
-## Alcance y seguridad
+### Alcance y seguridad
 
 El asistente brinda información general; no diagnostica ni reemplaza atención
 profesional. Señales de abuso, violencia o autolesión tienen una respuesta de
@@ -244,3 +262,4 @@ Colombia se informa la línea ICBF 141 y emergencias 123. Al habilitar Groq,
 la pregunta actual y los fragmentos recuperados se envían a ese proveedor; si
 el agente usa `buscar_en_web`, la consulta (no la base de conocimiento) se
 envía a Tavily. No incluyas datos identificables de niños o niñas.
+
