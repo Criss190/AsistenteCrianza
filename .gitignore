@@ -11,3 +11,6 @@ instance/
 .coverage
 vectorstore/
 ragas_results.json
+
+# Generated vector index backups (do not commit new local snapshots)
+vectorstore_stale_backup_*/
