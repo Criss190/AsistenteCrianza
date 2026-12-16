@@ -42,7 +42,7 @@ tool calling estilo OpenAI). Tools en [src/tools.py](src/tools.py):
 - **`buscar_en_web(consulta, se_uso_base)`** — búsqueda pública vía Tavily,
   ver política abajo.
 
-### Búsqueda web controlada
+#### Búsqueda web controlada
 
 La base de conocimiento nunca sale del sistema — solo la *consulta* que el
 agente decide enviar a Tavily, y solo bajo esta política:
@@ -69,7 +69,7 @@ Requiere `TAVILY_API_KEY` (ver [Despliegue](#despliegue)); sin ella,
 `buscar_en_web` devuelve un error controlado y el agente sigue funcionando
 solo con la base local.
 
-### Registro de uso de tools
+#### Registro de uso de tools
 
 Cada respuesta del agente guarda qué tools llamó, con qué argumentos, y
 cuántas llamadas al LLM hizo, en `scripts_ragas/results/agent_log.jsonl` y
@@ -100,7 +100,7 @@ La auditoría y requisitos están en
 El detalle del pipeline, sus decisiones técnicas y el estado de evaluación
 están en [docs/flujo_completo_rag.md](docs/flujo_completo_rag.md).
 
-### Corpus
+#### Corpus
 
 El corpus definitivo contiene cinco PDF: los tres materiales de participante
 TBRI (Conexión, Corrección y Empoderamiento), el artículo de Gómez Muzzio
@@ -137,7 +137,7 @@ del historial. Sin evidencia aceptable, el asistente explica que su
 especialidad es la crianza responsable y que no encontró información
 suficiente para responder con seguridad.
 
-### Memoria conversacional
+#### Memoria conversacional
 
 El frontend mantiene el historial visual de la conversación (hasta 4
 intercambios) y lo envía con cada mensaje. El backend lo usa de dos formas: (1)
@@ -165,7 +165,7 @@ Git y se carga desde la raíz; nunca incluyas claves en commits o capturas.
 Sin clave de Groq, el backend devuelve los fragmentos relevantes en modo
 extractivo. Abre `http://localhost:5000`.
 
-### API
+#### API
 
 - `GET /`: interfaz de conversación.
 - `GET /api/health`: disponibilidad, cantidad de chunks y estado del LLM; no
