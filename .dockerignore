@@ -10,3 +10,4 @@ __pycache__
 tests
 scripts_ragas
 vectorstore
+vectorstore_stale_backup_*/

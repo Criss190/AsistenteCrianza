@@ -2,6 +2,8 @@
 
 An academic software engineering project exploring retrieval-augmented generation (RAG), evidence-grounded responses and the responsible integration of language models in a sensitive domain.
 
+**Documentation:** [Research and technical documentation index](docs/README.md)
+
 ## Technical overview
 
 - **Retrieval:** local document ingestion, persistent ChromaDB index, hybrid BM25 and vector retrieval, explicit source citations and abstention when evidence is insufficient.
